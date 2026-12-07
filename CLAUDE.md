@@ -2,9 +2,7 @@
 
 ## Purpose
 A static React dashboard showing who AmeriCorps NCCC serves, which campuses run
-the work, and where teams are deployed. Public data only. This is a prototype
-for a consulting-firm interview; the firm works with the Dept. of Education
-and AmeriCorps, so the tone should be clear, professional and accessible.
+the work, and where teams are deployed. Public data only.
 
 ## Stack
 Vite + React + TypeScript, Recharts for charts, PapaParse for CSV loading.
