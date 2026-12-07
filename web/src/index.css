@@ -229,3 +229,13 @@ th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var
 thead th { font-size: 0.8125rem; color: var(--muted); }
 tbody th { font-weight: 500; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Keyboard focus on Recharts surfaces (arrow keys move the tooltip). */
+.recharts-wrapper:focus-visible,
+.recharts-surface:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.recharts-wrapper:focus:not(:focus-visible),
+.recharts-surface:focus:not(:focus-visible) { outline: none; }
+.row-selected th, .row-selected td { font-weight: 700; background: #eef3f8; }

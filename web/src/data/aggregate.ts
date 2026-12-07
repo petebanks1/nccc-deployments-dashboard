@@ -84,3 +84,40 @@ export function topSponsors(
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name))
     .slice(0, limit)
 }
+
+export interface YearTotal {
+  year: number
+  /** false when no summary rows exist for this year under the filters. */
+  hasRows: boolean
+  teamDeployments: number | null
+  corpsMembers: number | null
+  memberWeeks: number | null
+}
+
+/**
+ * Totals per year for every year in [firstYear, lastYear], ignoring the year
+ * filter. Years with no rows, and measures with no recorded values, are null
+ * ("no data"), never zero.
+ */
+export function totalsByYear(
+  summary: SummaryRow[],
+  filters: Filters,
+  firstYear: number,
+  lastYear: number,
+): YearTotal[] {
+  const noYear: Filters = { ...filters, year: null }
+  const rows = summary.filter((r) => matches(r, noYear))
+  const result: YearTotal[] = []
+  for (let year = firstYear; year <= lastYear; year++) {
+    const ofYear = rows.filter((r) => r.year === year)
+    const hasRows = ofYear.length > 0
+    result.push({
+      year,
+      hasRows,
+      teamDeployments: hasRows ? ofYear.reduce((s, r) => s + r.teamDeployments, 0) : null,
+      corpsMembers: sumOrNull(ofYear.map((r) => r.corpsMembers)),
+      memberWeeks: sumOrNull(ofYear.map((r) => r.memberWeeks)),
+    })
+  }
+  return result
+}

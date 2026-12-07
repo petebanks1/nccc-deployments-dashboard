@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { topSponsors } from '../data/aggregate'
 import { formatNumber } from '../data/format'
-import { METRICS, type MetricKey } from '../data/metrics'
+import { METRICS } from '../data/metrics'
+import { useChartView } from '../hooks/useChartView'
 import type { Filters, SummaryRow } from '../data/types'
-import { MetricToggle } from './MetricToggle'
+import { ChartControls } from './ChartControls'
 import { SponsorBarChart } from './SponsorBarChart'
 import { SponsorTable } from './SponsorTable'
 
@@ -16,8 +17,8 @@ interface Props {
 }
 
 export function TopSponsors({ summary, filters, selectionText }: Props) {
-  const [metric, setMetric] = useState<MetricKey>('corpsMembers')
-  const [asTable, setAsTable] = useState(false)
+  const view = useChartView('corpsMembers')
+  const { metric, asTable } = view
   const info = METRICS[metric]
   const rows = useMemo(() => topSponsors(summary, filters, metric, TOP_N), [summary, filters, metric])
 
@@ -32,18 +33,7 @@ export function TopSponsors({ summary, filters, selectionText }: Props) {
     <section className="panel" aria-labelledby="sponsors-heading">
       <div className="panel-head">
         <h2 id="sponsors-heading">{title}</h2>
-        <div className="panel-controls">
-          <MetricToggle name="sponsor-metric" value={metric} onChange={setMetric} />
-          <button
-            type="button"
-            className="toggle-button"
-            aria-pressed={asTable}
-            onClick={() => setAsTable((t) => !t)}
-            disabled={rows.length === 0}
-          >
-            {asTable ? 'View as chart' : 'View as table'}
-          </button>
-        </div>
+        <ChartControls id="sponsors" view={view} disabled={rows.length === 0} />
       </div>
 
       {rows.length === 0 ? (

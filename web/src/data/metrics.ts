@@ -10,7 +10,7 @@ export const METRICS: Record<MetricKey, MetricInfo> = {
   teamDeployments: {
     key: 'teamDeployments',
     label: 'Team deployments',
-    definition: 'Count of team-level deployments, not number of projects.',
+    definition: 'One team assigned to one project in one year. Not the number of projects.',
   },
   corpsMembers: {
     key: 'corpsMembers',

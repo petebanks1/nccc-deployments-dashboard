@@ -3,6 +3,7 @@ import { Header } from './components/Header'
 import { FilterBar } from './components/FilterBar'
 import { SummaryCards } from './components/SummaryCards'
 import { TopSponsors } from './components/TopSponsors'
+import { DeploymentsByYear } from './components/DeploymentsByYear'
 import { loadDashboardData } from './data/load'
 import { computeTotals } from './data/aggregate'
 import { stateName } from './data/states'
@@ -31,6 +32,15 @@ export default function App() {
     () => (data ? computeTotals(data.summary, data.deployments, filters) : null),
     [data, filters],
   )
+
+  const placeText = data
+    ? [
+        filters.state !== null ? stateName(filters.state) : 'all states and territories',
+        filters.campId !== null
+          ? data.campuses.find((c) => c.campId === filters.campId)?.label ?? 'selected campus'
+          : 'all campuses',
+      ].join(' · ')
+    : ''
 
   const selectionText = data
     ? [
@@ -75,6 +85,12 @@ export default function App() {
               <p className="callout">No team deployments match this combination of filters.</p>
             )}
             <SummaryCards totals={totals} />
+            <DeploymentsByYear
+              summary={data.summary}
+              filters={filters}
+              years={data.years}
+              selectionText={placeText}
+            />
             <TopSponsors summary={data.summary} filters={filters} selectionText={selectionText} />
           </>
         )}
