@@ -1,6 +1,7 @@
 import type { Totals } from '../data/aggregate'
 import { formatNumber } from '../data/format'
 import { StatCard } from './StatCard'
+import { METRICS } from '../data/metrics'
 
 const missingNote = (n: number, what: string) =>
   n > 0
@@ -15,20 +16,20 @@ export function SummaryCards({ totals }: { totals: Totals }) {
     <section className="cards" aria-labelledby="summary-heading">
       <h2 id="summary-heading" className="visually-hidden">Summary</h2>
       <StatCard
-        label="Team deployments"
+        label={METRICS.teamDeployments.label}
         value={show(totals.teamDeployments)}
-        definition="Count of team-level deployments, not number of projects."
+        definition={METRICS.teamDeployments.definition}
       />
       <StatCard
-        label="Corps members deployed"
+        label={METRICS.corpsMembers.label}
         value={show(totals.corpsMembers)}
-        definition="Sum of team sizes. A member on several teams is counted each time; not unique people."
+        definition={METRICS.corpsMembers.definition}
         note={empty ? undefined : missingNote(totals.missingCorpsMembers, 'member count')}
       />
       <StatCard
-        label="Member-weeks"
+        label={METRICS.memberWeeks.label}
         value={show(totals.memberWeeks)}
-        definition="Members × duration in weeks. An estimate."
+        definition={METRICS.memberWeeks.definition}
         note={empty ? undefined : missingNote(totals.missingMemberWeeks, 'member-weeks value')}
       />
       <StatCard

@@ -24,6 +24,7 @@ export interface SummaryRow {
   campId: string
   campus: string
   corps: string | null
+  sponsorKey: string | null
   sponsor: string | null
   teamDeployments: number
   corpsMembers: number | null

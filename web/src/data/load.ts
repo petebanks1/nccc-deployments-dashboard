@@ -89,6 +89,7 @@ export async function loadDashboardData(): Promise<DashboardData> {
     campId: text(r.camp_id) ?? '',
     campus: campusFor(r),
     corps: text(r.corps),
+    sponsorKey: text(r.sponsor_key),
     sponsor: text(r.sponsor),
     teamDeployments: num(r.team_deployments) ?? 0,
     corpsMembers: num(r.corps_members),

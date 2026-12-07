@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Header } from './components/Header'
 import { FilterBar } from './components/FilterBar'
 import { SummaryCards } from './components/SummaryCards'
+import { TopSponsors } from './components/TopSponsors'
 import { loadDashboardData } from './data/load'
 import { computeTotals } from './data/aggregate'
 import { stateName } from './data/states'
@@ -74,6 +75,7 @@ export default function App() {
               <p className="callout">No team deployments match this combination of filters.</p>
             )}
             <SummaryCards totals={totals} />
+            <TopSponsors summary={data.summary} filters={filters} selectionText={selectionText} />
           </>
         )}
       </main>
