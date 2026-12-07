@@ -44,6 +44,26 @@ The raw export was processed in Databricks using a medallion layout:
 The app itself has no backend: it loads the two CSVs in the browser with
 PapaParse and aggregates them client-side.
 
+## Data pipeline (Databricks)
+
+The AmeriCorps NCCC export was processed in Databricks Free Edition using a bronze, silver, gold pattern. The SQL is in [`pipeline/`](pipeline/).
+
+**1. Import.** The raw CSV was uploaded to a volume and loaded as a bronze table with every column kept as text, so nothing is lost or reinterpreted at the first step.
+
+![Databricks notebook loading the AmeriCorps CSV export into a bronze table](docs/screenshots/01-databricks-csv-import.png)
+
+**2. Catalog.** Bronze, silver, and gold tables live in one schema. There are two silver tables: one holds every cleaned status report, and the other keeps the latest report for each team deployment.
+
+![Databricks catalog showing the bronze, silver, and gold tables](docs/screenshots/02-databricks-catalog.png)
+
+**3. Silver.** Types are cast, the text "null" is converted to real nulls, and the repeated status reports are reduced to one row per deployment.
+
+![SQL creating the silver table with type casts and cleaning rules](docs/screenshots/03-databricks-silver-table-creation.png)
+
+**4. Gold.** Deployment-level and summary tables are built for the dashboard, and their totals are reconciled against each other.
+
+![SQL creating the gold tables used by the dashboard](docs/screenshots/04-databricks-gold-table-creation.png)
+
 ## Metric definitions
 
 - **Team deployments:** one team assigned to one project in one year. Not
