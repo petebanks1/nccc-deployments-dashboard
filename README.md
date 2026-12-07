@@ -16,6 +16,7 @@ organizations. Every chart has a "View as table" option.
 AmeriCorps NCCC project data from
 [data.americorps.gov](https://data.americorps.gov/), downloaded on
 **2026-12-05**.
+Data Reference: https://data.americorps.gov/National-Service/AmeriCorps-NCCC-Deployments-New/yie5-ur4v/about_data
 
 The processed files the app reads are in [`web/public/data/`](web/public/data/):
 
