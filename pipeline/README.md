@@ -3,6 +3,14 @@
 Databricks (Free Edition) pipeline that turns the AmeriCorps NCCC project export from
 data.americorps.gov into the two CSV files the dashboard loads. Run the files in order.
 
+## Data source
+
+AmeriCorps NCCC project data from
+[data.americorps.gov](https://data.americorps.gov/), downloaded on
+**2026-12-05**.
+Data Reference: https://data.americorps.gov/National-Service/AmeriCorps-NCCC-Deployments-New/yie5-ur4v/about_data
+
+
 | File | Layer | What it does |
 |---|---|---|
 | `01_bronze_load.py` | Bronze | Loads the raw CSV export, all columns as text, into `bronze_americorp_deployments`. |
